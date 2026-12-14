@@ -111,7 +111,6 @@ class EasyColumns extends Plugin {
     this.frame = 0;
     this.layer = document.createElement('div');
     this.layer.className = 'ec-controls';
-    document.body.appendChild(this.layer);
     this.registerDomEvent(this.layer, 'pointerover', event => {
       if (this.settings.showTooltips === false && event.target.closest?.('button')) event.stopPropagation();
     });
@@ -564,6 +563,7 @@ class EasyColumns extends Plugin {
   // Only visible groups are measured. Lines live outside clipped editor containers.
   layout() {
     this.prune();
+    let hasVisibleControls = false;
     for (const record of this.records.values()) {
       if (record.stacked || !this.visible.has(record.el) || !this.editable(record) || !record.data || record.cells.length !== record.data.weights.length) {
         record.lines.forEach(line => { this.clearLineHover(line); line.hidden = true; });
@@ -581,6 +581,8 @@ class EasyColumns extends Plugin {
         }
       }
       const rects = record.cells.map(cell => cell.getBoundingClientRect());
+      const showControls = bottom > top && contentRect.width > 0;
+      hasVisibleControls ||= showControls;
       const xs = [contentRect.left];
       for (let i = 1; i < rects.length; i++) xs.push((rects[i - 1].right + rects[i].left) / 2);
       xs.push(contentRect.right);
@@ -614,12 +616,19 @@ class EasyColumns extends Plugin {
           }
           line.firstChild.setAttribute('aria-label', index === 0 ? this.t('addLeft') : this.t('addRight'));
         }
-        line.hidden = bottom <= top || contentRect.width <= 0;
+        line.hidden = !showControls;
         if (line.hidden) this.clearLineHover(line);
         line.style.left = `${Math.max(6, Math.min(window.innerWidth - 6, x))}px`;
         line.style.top = `${top}px`; line.style.height = `${Math.max(0, bottom - top)}px`;
         line.ecHoverBounds = { x: parseFloat(line.style.left), top, bottom, side };
       });
+    }
+    if (hasVisibleControls && !this.layer.isConnected) {
+      document.body.appendChild(this.layer);
+    } else if (!hasVisibleControls && this.layer.isConnected) {
+      this.closeMenu();
+      this.hideTip();
+      this.layer.remove();
     }
     if (this.hoverPointer) this.updateLineHover(this.hoverPointer);
   }

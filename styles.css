@@ -38,7 +38,8 @@ body .ec-plain-group > .ec-group-content > .ec-column > .ec-column-content {
 .ec-column img:not([width]) { max-width: 100%; height: auto; }
 .ec-column p > .image-embed:only-child { display: block; line-height: 0; }
 .ec-column .image-embed img { display: block; }
-.ec-controls { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+/* Keep the controls above the editor without covering the window. */
+.ec-controls { position: fixed; top: 0; left: 0; width: 0; height: 0; z-index: 40; pointer-events: none; }
 body .ec-controls [hidden] { display: none; }
 .ec-line {
   position: fixed;
