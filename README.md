@@ -1,82 +1,82 @@
 # Easy Columns
 
-English | [Русский](README.ru.md)
+[English](README.en.md) | Русский
 
-Create and manage columns directly in your Obsidian notes. Arrange text and images side by side using the mouse, while keeping the content in Markdown.
+Создавайте колонки прямо в заметках Obsidian и управляйте ими мышью. Размещайте текст и изображения рядом, сохраняя содержимое в Markdown.
 
-The interface is available in Russian and English. Russian is selected by default.
+Интерфейс доступен на русском и английском языках. По умолчанию выбран русский.
 
-## Features
+## Возможности
 
-- Create columns from the current text line, a supported Markdown block, or an exact selection.
-- Add, resize, reorder, and delete columns using mouse controls.
-- Equalize column widths and undo changes through the editor history.
-- Place multiple independent column groups in one note.
-- Display columns in Live Preview and Reading view.
-- Stack columns vertically when the group width is 600 CSS pixels or less.
+- Создание колонок из текущей строки текста, поддерживаемого Markdown-блока или точного выделения.
+- Добавление, изменение ширины, перестановка и удаление колонок мышью.
+- Выравнивание ширины и штатная отмена изменений редактора.
+- Несколько независимых групп колонок в одной заметке.
+- Отображение в Live Preview и режиме чтения.
+- Вертикальное расположение при ширине группы 600 CSS px и меньше.
 
-## Installation
+## Установка
 
-Once the plugin is published in the official Obsidian community plugin directory:
+После публикации плагина в официальном каталоге Obsidian:
 
-1. Open **Settings → Community plugins** and allow community plugins.
-2. Browse the plugin directory and search for **Easy Columns**.
-3. Click **Install**.
-4. Enable the plugin in the community plugin list.
+1. Откройте **Настройки → Сторонние плагины** и разрешите их использование.
+2. Откройте каталог плагинов и найдите **Easy Columns**.
+3. Нажмите **Установить**.
+4. Включите плагин в списке сторонних плагинов.
 
-Install updates through **Community plugins** in Obsidian settings.
+Обновления устанавливаются через раздел **Сторонние плагины** в настройках Obsidian.
 
-## Quick start
+## Быстрый старт
 
-1. Open a note in Live Preview.
-2. Place the cursor on a text line or select the text you want to move into columns.
-3. Open the context menu and choose **Add column**, or run **Easy Columns: Add column** from the command palette.
+1. Откройте заметку в Live Preview.
+2. Поставьте курсор на строку текста или выделите текст для переноса в колонки.
+3. В контекстном меню выберите **Добавить колонку** или вызовите **Easy Columns: Добавить колонку** из палитры команд.
 
-The content moves into the left column, and an empty column appears on the right. Without a selection, plain text uses only the current Markdown line. For lists, only the current item and its children are transferred; headings, quotes, code blocks, and tables follow their respective block boundaries. A selection is transferred exactly as selected.
+Содержимое перенесётся в левую колонку, справа появится пустая. Без выделения обычный текст переносится только из текущей строки Markdown. У списка переносится текущий пункт с подпунктами; для заголовков, цитат, кода и таблиц учитываются границы соответствующего блока. Выделенный текст переносится строго в пределах выделения.
 
-### Working with columns
+### Работа с колонками
 
-- Hover near either outer edge and click **+** to add a column on that side.
-- Drag an internal divider to resize its two neighboring columns. Press Escape to cancel the drag.
-- Double-click an internal divider to swap its neighbors together with their content and widths.
-- Right-click an internal divider to add a column between its neighbors or choose a side to delete. Deleting a nonempty column requires a second click on the red confirmation button.
-- Right-click text inside a group to equalize its column widths.
-- Click displayed text to open the group's Markdown source at the clicked position. Click an image to place the cursor at the end of its Markdown reference.
-- Click empty space to the right of a text row to edit at that row's end, or between paragraphs to edit the corresponding blank Markdown line. Empty space below the content opens the end of the column. Links keep their usual behavior.
+- Наведите мышь на внешний край группы и нажмите **+**, чтобы добавить колонку с этой стороны.
+- Перетаскивайте внутренний разделитель, чтобы менять ширину двух соседних колонок. Escape отменяет перетаскивание.
+- Двойной клик по внутреннему разделителю меняет соседние колонки местами вместе с содержимым и шириной.
+- Правый клик по внутреннему разделителю позволяет вставить колонку между соседями или выбрать сторону удаления. Для непустой колонки требуется повторное нажатие на красную кнопку подтверждения.
+- Правый клик по тексту внутри группы позволяет выровнять ширину колонок.
+- Клик по отображаемому тексту открывает исходный Markdown группы с курсором в месте клика. Клик по изображению ставит курсор в конец его Markdown-ссылки.
+- Клик по пустому месту справа от строки переводит к её концу, а между абзацами — к соответствующей пустой строке Markdown. Пустое место ниже содержимого ведёт в конец колонки. Ссылки работают как обычно.
 
-After adding a column, all widths in the group become equal. Deleting columns preserves the remaining proportions; when only one column remains, its content returns to ordinary note text.
+После добавления ширина всех колонок группы становится одинаковой. При удалении пропорции оставшихся колонок сохраняются; единственная оставшаяся колонка превращается в обычный текст заметки.
 
-When editing the Markdown source, choose **Add column** from the context menu to split the text at the cursor into a new column. All column widths become equal immediately. Each column stores its width in its separator, such as `---column[1050]---`. Existing groups with `widths:` are converted after editing ends, preserving their specified widths. A missing or invalid width leaves the block displayed as Markdown source. While typing inside a tracked group, the plugin tracks positions without repeatedly parsing the document or rewriting your text. Separators are checked when you leave the block or editor, switch to Reading view, or open another note; manually changing the column count normalizes the specified weights. A temporary single column keeps its wrapper until editing ends.
+При редактировании исходного Markdown выберите **Добавить колонку** в контекстном меню: строка разделится в позиции курсора, а последующий текст перейдёт в новую колонку. Ширины всех колонок сразу станут равными. Каждая колонка хранит свою ширину в разделителе `---column[1050]---`. Прежние группы с `widths:` преобразуются после завершения редактирования с сохранением заданных ширин. Если ширина отсутствует или некорректна, блок показывается исходным Markdown без раскладки. Во время набора внутри отслеживаемой группы плагин только переносит позиции, без повторного разбора документа и переписывания текста. После выхода из блока или редактора, перехода в чтение либо другую заметку проверяются разделители; после ручного изменения числа колонок нормализуются заданные веса. Временно одна колонка сохраняет оболочку до завершения правки.
 
-Reading view hides controls and prevents editing inside columns. Text selection, copying, and links remain available. Task checkboxes are changed through the Markdown source.
+В режиме чтения элементы управления скрыты, редактирование колонок заблокировано. Выделение, копирование текста и ссылки доступны. Флажки задач изменяются через исходный Markdown.
 
-## Settings
+## Настройки
 
-Open **Settings → Easy Columns**:
+Откройте **Настройки → Easy Columns**:
 
-- Choose **Русский** or **English** to change the interface language. The selection applies immediately and is saved.
-- **Tooltips**: enable or disable divider and button tooltips. Enabled by default.
+- **Язык интерфейса**: выберите **Русский** или **English**. Выбор применяется сразу и сохраняется.
+- **Подсказки**: включите или отключите подсказки разделителей и кнопок. По умолчанию включены.
 
-## Data storage
+## Хранение данных
 
-Column content and widths are saved in `easy-columns` fenced blocks inside notes. Content uses ordinary Markdown between column separators. In Source mode, or with the plugin disabled, the source remains accessible without the column layout.
+Содержимое и ширина колонок сохраняются в fenced-блоках `easy-columns` внутри заметок. Между разделителями колонок находится обычный Markdown. В режиме исходного текста и при отключённом плагине содержимое доступно без раскладки колонок.
 
-Editing uses Obsidian's main note editor. The plugin does not create separate editors inside columns or convert older callout-based column formats.
+Для редактирования используется основной редактор заметки Obsidian. Плагин не создаёт отдельных редакторов внутри колонок и не преобразует старые форматы колонок на основе callout.
 
-## Build from source
+## Сборка из исходников
 
-Node.js is required. No npm dependencies need to be installed.
+Нужен Node.js. Установка npm-зависимостей не требуется.
 
 ```sh
 npm run build
 ```
 
-Alternatively, run `node scripts/build.cjs`. The three installation files are written to `dist/easy-columns/`.
+Альтернативная команда — `node scripts/build.cjs`. Три установочных файла появятся в `dist/easy-columns/`.
 
-For releases containing `.github/workflows/release.yml`, publishing a GitHub release builds its tag, generates artifact attestations, and uploads the three installation files. The tag must exactly match the version in `manifest.json`.
+Для релизов, содержащих `.github/workflows/release.yml`, публикация GitHub Release запускает сборку его тега, создание аттестаций происхождения и загрузку трёх установочных файлов. Тег должен точно совпадать с версией в `manifest.json`.
 
-## License
+## Лицензия
 
 Copyright (c) 2026 Merfy.
 
-Licensed under the GNU General Public License version 3 only (GPL-3.0-only). See [LICENSE](LICENSE).
+Плагин распространяется под GNU General Public License только версии 3 (GPL-3.0-only). Полный текст — в [LICENSE](LICENSE).
